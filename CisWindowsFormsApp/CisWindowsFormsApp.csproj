@@ -27,6 +27,7 @@ PT. Capung Indah Sentosa</PackageReleaseNotes>
     <None Remove="Reports\RptStockCard.rdlc" />
     <None Remove="Reports\RptStockMovement.rdlc" />
     <None Remove="Reports\RptStockMutation.rdlc" />
+    <None Remove="Reports\RptStockLedger.rdlc" />
     <None Remove="Resources\CisPosManual.pdf" />
   </ItemGroup>
 
@@ -51,6 +52,7 @@ PT. Capung Indah Sentosa</PackageReleaseNotes>
     <EmbeddedResource Include="Reports\RptStockCard.rdlc" />
     <EmbeddedResource Include="Reports\RptStockMovement.rdlc" />
     <EmbeddedResource Include="Reports\RptStockMutation.rdlc" />
+    <EmbeddedResource Include="Reports\RptStockLedger.rdlc" />
     <EmbeddedResource Include="Resources\CisPosManual.pdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>

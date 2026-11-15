@@ -18,7 +18,7 @@
       <Body>
         <ReportItems>
           <Textbox Name="txtCompName"><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!CompName.Value</Value><Style><FontFamily>Calibri</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0in</Top><Height>0.25in</Height><Width>5in</Width><ZIndex>0</ZIndex><Style /></Textbox>
-          <Textbox Name="txtTitle"><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>LAPORAN MUTASI STOK PER BARANG</Value><Style><FontFamily>Calibri</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0.25in</Top><Height>0.2in</Height><Width>5in</Width><ZIndex>1</ZIndex><Style /></Textbox>
+          <Textbox Name="txtTitle"><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>LAPORAN REKAP MUTASI STOK</Value><Style><FontFamily>Calibri</FontFamily><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0.25in</Top><Height>0.2in</Height><Width>5in</Width><ZIndex>1</ZIndex><Style /></Textbox>
           <Textbox Name="txtPeriod"><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=("Periode: " &amp; Parameters!Period.Value)</Value><Style><FontFamily>Calibri</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0.42in</Top><Height>0.18in</Height><Width>5in</Width><ZIndex>2</ZIndex><Style /></Textbox>
           <Textbox Name="txtFilter"><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun><Value>=("Filter: " &amp; Parameters!FilterInfo.Value &amp; "   |   Dicetak: " &amp; Parameters!PrintDate.Value)</Value><Style><FontFamily>Calibri</FontFamily><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Top>0.58in</Top><Height>0.18in</Height><Width>10in</Width><ZIndex>3</ZIndex><Style /></Textbox>
           <Tablix Name="TablixStockMutation">
@@ -54,7 +54,7 @@
           </ReportItems>
           <Style />
         </PageFooter>
-        <LeftMargin>0.3in</LeftMargin><RightMargin>0.3in</RightMargin><TopMargin>0.3in</TopMargin><BottomMargin>0.3in</BottomMargin>
+        <PageHeight>8.27in</PageHeight><PageWidth>11.69in</PageWidth><LeftMargin>0.3in</LeftMargin><RightMargin>0.3in</RightMargin><TopMargin>0.3in</TopMargin><BottomMargin>0.3in</BottomMargin>
         <Style />
       </Page>
     </ReportSection>

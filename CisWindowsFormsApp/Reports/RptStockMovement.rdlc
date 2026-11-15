@@ -87,7 +87,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>LAPORAN STOCK MOVEMENT</Value>
+                    <Value>LAPORAN MUTASI STOK</Value>
                     <Style>
                       <FontFamily>Calibri</FontFamily>
                       <FontWeight>Bold</FontWeight>
@@ -867,7 +867,7 @@
           </ReportItems>
           <Style />
         </PageFooter>
-        <LeftMargin>0.3in</LeftMargin>
+        <PageHeight>8.27in</PageHeight><PageWidth>11.69in</PageWidth><LeftMargin>0.3in</LeftMargin>
         <RightMargin>0.3in</RightMargin>
         <TopMargin>0.3in</TopMargin>
         <BottomMargin>0.3in</BottomMargin>

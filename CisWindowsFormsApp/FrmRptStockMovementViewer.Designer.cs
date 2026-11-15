@@ -34,7 +34,7 @@ namespace CisWindowsFormsApp
             this.ClientSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.reportViewer);
             this.Name = "FrmRptStockMovementViewer";
-            this.Text = "Laporan Stock Movement";
+            this.Text = "Laporan Mutasi Stok";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmRptStockMovementViewer_Load);
             this.ResumeLayout(false);

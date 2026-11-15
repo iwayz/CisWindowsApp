@@ -21,6 +21,7 @@ namespace CisWindowsFormsApp
             this.btnExportExcel       = new System.Windows.Forms.Button();
             this.btnExportPembelian   = new System.Windows.Forms.Button();
             this.btnStockMutation     = new System.Windows.Forms.Button();
+            this.btnStockLedger       = new System.Windows.Forms.Button();
             this.btnStockCard         = new System.Windows.Forms.Button();
             this.btnStockMovement     = new System.Windows.Forms.Button();
             this.pnlChildHeader       = new System.Windows.Forms.Panel();
@@ -36,6 +37,8 @@ namespace CisWindowsFormsApp
             System.Windows.Forms.Panel pnlTileStockCard     = new System.Windows.Forms.Panel();
             System.Windows.Forms.Panel pnlTileStockMovement = new System.Windows.Forms.Panel();
             System.Windows.Forms.Panel pnlTileStockMutation = new System.Windows.Forms.Panel();
+            System.Windows.Forms.Panel pnlTileStockLedger   = new System.Windows.Forms.Panel();
+            System.Windows.Forms.Panel pnlAccStockLedger    = new System.Windows.Forms.Panel();
             System.Windows.Forms.Panel pnlAccStockMutation  = new System.Windows.Forms.Panel();
             System.Windows.Forms.Panel pnlTileExportFaktur  = new System.Windows.Forms.Panel();
             System.Windows.Forms.Panel pnlTileExportPembelian = new System.Windows.Forms.Panel();
@@ -76,7 +79,7 @@ namespace CisWindowsFormsApp
             this.btnStockCard.ForeColor = System.Drawing.Color.White;
             this.btnStockCard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnStockCard.Name = "btnStockCard";
-            this.btnStockCard.Text = "Stock Card";
+            this.btnStockCard.Text = "Posisi Stok";
             this.btnStockCard.UseVisualStyleBackColor = false;
             this.btnStockCard.Click += new System.EventHandler(this.btnStockCard_Click);
 
@@ -88,9 +91,21 @@ namespace CisWindowsFormsApp
             this.btnStockMovement.ForeColor = System.Drawing.Color.White;
             this.btnStockMovement.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnStockMovement.Name = "btnStockMovement";
-            this.btnStockMovement.Text = "Stock Movement";
+            this.btnStockMovement.Text = "Mutasi Stok";
             this.btnStockMovement.UseVisualStyleBackColor = false;
             this.btnStockMovement.Click += new System.EventHandler(this.btnStockMovement_Click);
+
+            // btnStockLedger
+            this.btnStockLedger.BackColor = navyBg;
+            this.btnStockLedger.FlatAppearance.BorderSize = 0;
+            this.btnStockLedger.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStockLedger.Font = tileFont;
+            this.btnStockLedger.ForeColor = System.Drawing.Color.White;
+            this.btnStockLedger.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnStockLedger.Name = "btnStockLedger";
+            this.btnStockLedger.Text = "Kartu Stok";
+            this.btnStockLedger.UseVisualStyleBackColor = false;
+            this.btnStockLedger.Click += new System.EventHandler(this.btnStockLedger_Click);
 
             // btnStockMutation
             this.btnStockMutation.BackColor = navyBg;
@@ -100,7 +115,7 @@ namespace CisWindowsFormsApp
             this.btnStockMutation.ForeColor = System.Drawing.Color.White;
             this.btnStockMutation.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnStockMutation.Name = "btnStockMutation";
-            this.btnStockMutation.Text = "Mutasi Stok";
+            this.btnStockMutation.Text = "Rekap Mutasi Stok";
             this.btnStockMutation.UseVisualStyleBackColor = false;
             this.btnStockMutation.Click += new System.EventHandler(this.btnStockMutation_Click);
 
@@ -155,6 +170,9 @@ namespace CisWindowsFormsApp
             // accent panels
             pnlAccStockCard.BackColor      = catBlue;  pnlAccStockCard.Dock      = System.Windows.Forms.DockStyle.Left; pnlAccStockCard.Width      = 4;
             pnlAccStockMutation.BackColor  = catBlue;  pnlAccStockMutation.Dock  = System.Windows.Forms.DockStyle.Left; pnlAccStockMutation.Width  = 4;
+            pnlAccStockLedger.BackColor    = catBlue;  pnlAccStockLedger.Dock    = System.Windows.Forms.DockStyle.Left; pnlAccStockLedger.Width    = 4;
+            pnlTileStockLedger.BackColor   = navyBg;   pnlTileStockLedger.Dock   = System.Windows.Forms.DockStyle.Fill; pnlTileStockLedger.Margin   = tileMargin;
+            pnlTileStockLedger.Controls.Add(this.btnStockLedger); pnlTileStockLedger.Controls.Add(pnlAccStockLedger);
             pnlTileStockMutation.BackColor = navyBg;   pnlTileStockMutation.Dock = System.Windows.Forms.DockStyle.Fill; pnlTileStockMutation.Margin = tileMargin;
             pnlTileStockMutation.Controls.Add(this.btnStockMutation); pnlTileStockMutation.Controls.Add(pnlAccStockMutation);
             pnlAccStockMovement.BackColor  = catBlue;  pnlAccStockMovement.Dock  = System.Windows.Forms.DockStyle.Left; pnlAccStockMovement.Width  = 4;
@@ -179,24 +197,22 @@ namespace CisWindowsFormsApp
             pnlTileExportPelanggan.Controls.Add(this.btnExportPelanggan); pnlTileExportPelanggan.Controls.Add(pnlAccExportPelanggan);
 
             // tlpTiles — 3 cols x 3 rows
-            tlpTiles.ColumnCount = 3;
-            tlpTiles.RowCount    = 3;
+            tlpTiles.ColumnCount = 4;
+            tlpTiles.RowCount    = 2;
             tlpTiles.Dock = System.Windows.Forms.DockStyle.Fill;
             tlpTiles.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.None;
             tlpTiles.Padding = new System.Windows.Forms.Padding(0);
-            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
-            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
-            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.34F));
-            tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
-            tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33F));
-            tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.34F));
-            tlpTiles.Controls.Add(pnlTileStockCard,      0, 0);
-            tlpTiles.Controls.Add(pnlTileStockMovement,  1, 0);
-            tlpTiles.Controls.Add(pnlTileStockMutation,  2, 0);
-            tlpTiles.Controls.Add(pnlTileExportFaktur,   0, 1);
+            for (int c = 0; c < 4; c++) tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            tlpTiles.Controls.Add(pnlTileStockCard,       0, 0);
+            tlpTiles.Controls.Add(pnlTileStockMovement,   1, 0);
+            tlpTiles.Controls.Add(pnlTileStockMutation,   2, 0);
+            tlpTiles.Controls.Add(pnlTileStockLedger,     3, 0);
+            tlpTiles.Controls.Add(pnlTileExportFaktur,    0, 1);
             tlpTiles.Controls.Add(pnlTileExportPembelian, 1, 1);
-            tlpTiles.Controls.Add(pnlTileExportProduk,   2, 1);
-            tlpTiles.Controls.Add(pnlTileExportPelanggan, 0, 2);
+            tlpTiles.Controls.Add(pnlTileExportProduk,    2, 1);
+            tlpTiles.Controls.Add(pnlTileExportPelanggan, 3, 1);
             tlpTiles.Name = "tlpTiles";
 
             // legend dots
@@ -224,7 +240,7 @@ namespace CisWindowsFormsApp
             this.gbMenuReporting.Controls.Add(flpLegend);
             this.gbMenuReporting.Location = new System.Drawing.Point(183, 92);
             this.gbMenuReporting.Name = "gbMenuReporting";
-            this.gbMenuReporting.Size = new System.Drawing.Size(560, 290);
+            this.gbMenuReporting.Size = new System.Drawing.Size(760, 200);
             this.gbMenuReporting.TabIndex = 0;
 
             // pnlMenuReporting
@@ -302,6 +318,7 @@ namespace CisWindowsFormsApp
         private System.Windows.Forms.Button btnExportExcel;
         private System.Windows.Forms.Button btnExportPembelian;
         private System.Windows.Forms.Button btnStockMutation;
+        private System.Windows.Forms.Button btnStockLedger;
         private System.Windows.Forms.Panel pnlMenuReporting;
         private System.Windows.Forms.Button btnExportPelanggan;
         private System.Windows.Forms.Button btnExportProduct;

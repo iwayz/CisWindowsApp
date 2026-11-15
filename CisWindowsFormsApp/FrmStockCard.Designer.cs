@@ -238,7 +238,7 @@ namespace CisWindowsFormsApp
             this.Controls.Add(this.pnlToolbar);
             this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "FrmStockCard";
-            this.Text = "STOCK CARD";
+            this.Text = "POSISI STOK";
             this.Load += new System.EventHandler(this.FrmStockCard_Load);
             this.pnlToolbar.ResumeLayout(false);
             this.pnlToolbar.PerformLayout();

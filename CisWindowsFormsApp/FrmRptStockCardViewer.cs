@@ -30,12 +30,7 @@ namespace CisWindowsFormsApp
             reportViewer.SetDisplayMode(DisplayMode.PrintLayout);
             reportViewer.ZoomMode = ZoomMode.PageWidth;
             reportViewer.ShowExportButton = true;
-            reportViewer.SetPageSettings(new PageSettings
-            {
-                Landscape = true,
-                PaperSize = new PaperSize("A4 Landscape", 1169, 827),
-                Margins = new Margins { Top = 30, Left = 30, Right = 30, Bottom = 30 }
-            });
+            ReportPageHelper.ApplyA4Landscape(reportViewer);
             reportViewer.RefreshReport();
         }
     }
