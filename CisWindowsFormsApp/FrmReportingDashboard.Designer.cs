@@ -196,13 +196,16 @@ namespace CisWindowsFormsApp
             pnlTileExportProduk.Controls.Add(this.btnExportProduct);    pnlTileExportProduk.Controls.Add(pnlAccExportProduk);
             pnlTileExportPelanggan.Controls.Add(this.btnExportPelanggan); pnlTileExportPelanggan.Controls.Add(pnlAccExportPelanggan);
 
-            // tlpTiles — 3 cols x 3 rows
+            // tlpTiles — 4 cols x 2 rows
             tlpTiles.ColumnCount = 4;
             tlpTiles.RowCount    = 2;
             tlpTiles.Dock = System.Windows.Forms.DockStyle.Fill;
             tlpTiles.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.None;
             tlpTiles.Padding = new System.Windows.Forms.Padding(0);
-            for (int c = 0; c < 4; c++) tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tlpTiles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             tlpTiles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             tlpTiles.Controls.Add(pnlTileStockCard,       0, 0);

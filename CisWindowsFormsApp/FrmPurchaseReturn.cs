@@ -1,4 +1,4 @@
-using Cis.Business;
+﻿using Cis.Business;
 using Cis.Data;
 using Cis.Model;
 using System;
@@ -54,19 +54,17 @@ namespace CisWindowsFormsApp
             cbPO.AutoCompleteCustomSource = ac;
         }
 
-        private void BindComboBoxProduct(string poId)
+        private void BindComboBoxProduct()
         {
-            var items = new UnitOfWork<PurchaseOrderItem>(dbContext).Repository.GetAll()
-                .Where(i => i.PurchaseOrderId == poId)
-                .OrderBy(i => i.ProductCode);
+            var items = new UnitOfWork<Product>(dbContext).Repository.GetAll()
+                .OrderBy(p => p.ProductCode);
 
             var ds = new Dictionary<string, string> { { "0", "--Pilih Barang--" } };
             var ac = new AutoCompleteStringCollection();
-            foreach (var i in items)
+            foreach (var p in items)
             {
-                var key = i.ProductId + "|" + i.BatchId;
-                var val = i.ProductCode + " - " + i.ProductName + (string.IsNullOrEmpty(i.BatchCode) ? "" : " [" + i.BatchCode + "]");
-                if (!ds.ContainsKey(key)) { ds.Add(key, val); ac.Add(val); }
+                var val = p.ProductCode + " - " + p.ProductName;
+                if (!ds.ContainsKey(p.Id)) { ds.Add(p.Id, val); ac.Add(val); }
             }
             cbProduct.DataSource = new System.Windows.Forms.BindingSource(ds, null);
             cbProduct.DisplayMember = "Value";
@@ -99,9 +97,6 @@ namespace CisWindowsFormsApp
             cbSupplier.SelectedValue = pr.SupplierId;
             BindComboBoxPO(pr.SupplierId);
             cbPO.SelectedValue = pr.PurchaseOrderId ?? "0";
-            var loadPoId = cbPO.SelectedValue?.ToString();
-            if (!string.IsNullOrEmpty(loadPoId) && loadPoId != "0")
-                BindComboBoxProduct(loadPoId);
             dtpReturnDate.Value = pr.ReturnDate;
             txtReason.Text = pr.Reason ?? string.Empty;
             lblStatus.Text = pr.PostingStatus.ToString().ToUpper();
@@ -253,6 +248,7 @@ namespace CisWindowsFormsApp
         {
             _uow = new UnitOfWork<PurchaseReturn>(dbContext);
             BindComboBoxSupplier();
+            BindComboBoxProduct();
 
             SetUIButtonGroup();
             NavigateRecord(RecordNavigation.Last);
@@ -267,48 +263,61 @@ namespace CisWindowsFormsApp
 
         private void cbPO_SelectedIndexChanged(object sender, EventArgs e)
         {
-            var poId = cbPO.SelectedValue?.ToString();
-            if (string.IsNullOrEmpty(poId) || poId == "0") { cbProduct.DataSource = null; return; }
-            BindComboBoxProduct(poId);
+            // PO is optional; it only helps prefill price/batch/expiry of the chosen product.
+            PrefillFromPO();
         }
 
         private void cbProduct_SelectedIndexChanged(object sender, EventArgs e)
         {
-            var key = cbProduct.SelectedValue?.ToString();
-            if (string.IsNullOrEmpty(key) || key == "0") return;
-            var parts = key.Split('|');
-            if (parts.Length < 2) return;
+            var productId = cbProduct.SelectedValue?.ToString();
+            if (string.IsNullOrEmpty(productId) || productId == "0") return;
 
-            var productId = parts[0];
-            var batchId = parts[1];
+            if (!PrefillFromPO())
+            {
+                var prod = new UnitOfWork<Product>(dbContext).Repository.GetById(productId);
+                if (prod != null) txtPrice.Text = string.Format("{0:n0}", prod.Price);
+                txtBatch.Text = string.Empty;
+                dtpExpiredDate.Value = DateTime.Today;
+            }
+        }
 
+        // Returns true when the selected product was found on the selected PO and the fields were prefilled.
+        private bool PrefillFromPO()
+        {
+            var productId = cbProduct.SelectedValue?.ToString();
             var poId = cbPO.SelectedValue?.ToString();
-            if (string.IsNullOrEmpty(poId) || poId == "0") return;
+            if (string.IsNullOrEmpty(productId) || productId == "0") return false;
+            if (string.IsNullOrEmpty(poId) || poId == "0") return false;
 
             var item = new UnitOfWork<PurchaseOrderItem>(dbContext).Repository.GetAll()
-                .Where(i => i.PurchaseOrderId == poId && i.ProductId == productId && i.BatchId == batchId)
+                .Where(i => i.PurchaseOrderId == poId && i.ProductId == productId)
                 .FirstOrDefault();
-            if (item == null) return;
+            if (item == null) return false;
 
             txtPrice.Text = string.Format("{0:n0}", item.Price);
             txtBatch.Text = item.BatchCode ?? string.Empty;
             dtpExpiredDate.Value = item.ExpiredDate;
+            return true;
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)
         {
-            var key = cbProduct.SelectedValue?.ToString();
-            if (string.IsNullOrEmpty(key) || key == "0")
+            var productId = cbProduct.SelectedValue?.ToString();
+            if (string.IsNullOrEmpty(productId) || productId == "0")
             { CommonMessageHelper.DataCannotBeEmpty("Barang"); return; }
             if (string.IsNullOrEmpty(txtQty.Text) || txtQty.Text == "0")
             { CommonMessageHelper.DataCannotBeEmpty("Qty"); return; }
 
-            var parts = key.Split('|');
-            var productId = parts[0];
-            var batchId = parts.Length > 1 ? parts[1] : string.Empty;
-
             var prod = new UnitOfWork<Product>(dbContext).Repository.GetById(productId);
             var uom = new UnitOfWork<UnitOfMeasurement>(dbContext).Repository.GetById(prod.UnitId);
+
+            var batchCode = txtBatch.Text.Trim();
+            // Resolve the batch by code so the stock card of that batch is the one decremented.
+            var batchId = string.IsNullOrEmpty(batchCode)
+                ? string.Empty
+                : new UnitOfWork<Batch>(dbContext).Repository.GetAll()
+                    .Where(b => b.ProductId == productId && b.BatchCode == batchCode)
+                    .Select(b => b.Id).FirstOrDefault() ?? string.Empty;
 
             var qty = Convert.ToInt32(txtQty.Text.Trim());
             var price = Math.Round(decimal.Parse(txtPrice.Text.Trim(), System.Globalization.NumberStyles.Currency), 5, MidpointRounding.AwayFromZero);
@@ -320,7 +329,7 @@ namespace CisWindowsFormsApp
             for (int i = 0; i < dgvItems.Rows.Count; i++)
             {
                 if (dgvItems.Rows[i].Cells["colProductId"].Value?.ToString() == productId
-                    && dgvItems.Rows[i].Cells["colBatchId"].Value?.ToString() == batchId)
+                    && dgvItems.Rows[i].Cells["colBatchCode"].Value?.ToString() == batchCode)
                 { rowId = i; break; }
             }
             if (rowId < 0) rowId = dgvItems.Rows.Add();
@@ -331,7 +340,7 @@ namespace CisWindowsFormsApp
             row.Cells["colUomId"].Value = uom.Id;
             row.Cells["colProductCode"].Value = prod.ProductCode;
             row.Cells["colProductName"].Value = prod.ProductName;
-            row.Cells["colBatchCode"].Value = txtBatch.Text.Trim();
+            row.Cells["colBatchCode"].Value = batchCode;
             row.Cells["colExpDate"].Value = expEnd.ToString("MM/yyyy");
             row.Cells["colQty"].Value = string.Format("{0:n0}", qty);
             row.Cells["colUomCode"].Value = uom.UomCode;

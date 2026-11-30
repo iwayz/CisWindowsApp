@@ -1,4 +1,4 @@
-namespace CisWindowsFormsApp
+﻿namespace CisWindowsFormsApp
 {
     partial class FrmPurchaseReturn
     {
@@ -647,19 +647,16 @@ namespace CisWindowsFormsApp
             // 
             // txtBatch
             // 
-            this.txtBatch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
             this.txtBatch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBatch.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtBatch.Location = new System.Drawing.Point(389, 17);
             this.txtBatch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBatch.Name = "txtBatch";
-            this.txtBatch.ReadOnly = true;
             this.txtBatch.Size = new System.Drawing.Size(119, 27);
             this.txtBatch.TabIndex = 99;
             // 
             // dtpExpiredDate
             // 
-            this.dtpExpiredDate.Enabled = false;
             this.dtpExpiredDate.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpExpiredDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpExpiredDate.Location = new System.Drawing.Point(520, 17);
