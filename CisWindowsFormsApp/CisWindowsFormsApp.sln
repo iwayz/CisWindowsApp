@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30406.217
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37516.0 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CisWindowsFormsApp", "CisWindowsFormsApp.csproj", "{B86BFEB3-CE63-417A-97FD-BE0A8C5DD664}"
 EndProject
@@ -14,6 +14,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Cis.DataContract", "..\Cis.DataContract\Cis.DataContract.csproj", "{5DE011E4-73DA-42FF-8C1C-DBA566122563}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cis.UnitTest", "..\Cis.UnitTest\Cis.UnitTest.csproj", "{054E6B89-3D96-4F0B-B678-BD56F8A96B84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cis.Tools.PostSales", "..\Cis.Tools.PostSales\Cis.Tools.PostSales.csproj", "{74F8FCB0-D96B-BCAC-5BE2-6DDD2CFBAFA2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{054E6B89-3D96-4F0B-B678-BD56F8A96B84}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{054E6B89-3D96-4F0B-B678-BD56F8A96B84}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{054E6B89-3D96-4F0B-B678-BD56F8A96B84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74F8FCB0-D96B-BCAC-5BE2-6DDD2CFBAFA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74F8FCB0-D96B-BCAC-5BE2-6DDD2CFBAFA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74F8FCB0-D96B-BCAC-5BE2-6DDD2CFBAFA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74F8FCB0-D96B-BCAC-5BE2-6DDD2CFBAFA2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

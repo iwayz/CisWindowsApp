@@ -115,7 +115,7 @@ namespace CisWindowsFormsApp
             this.btnStockMutation.ForeColor = System.Drawing.Color.White;
             this.btnStockMutation.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnStockMutation.Name = "btnStockMutation";
-            this.btnStockMutation.Text = "Rekap Mutasi Stok";
+            this.btnStockMutation.Text = "Arus Stok";
             this.btnStockMutation.UseVisualStyleBackColor = false;
             this.btnStockMutation.Click += new System.EventHandler(this.btnStockMutation_Click);
 

@@ -160,7 +160,7 @@ namespace CisWindowsFormsApp
             this.Controls.Add(this.dgvMutation);
             this.Controls.Add(this.pnlToolbar);
             this.Name = "FrmStockMutation";
-            this.Text = "REKAP MUTASI STOK";
+            this.Text = "ARUS STOK";
             this.Load += new System.EventHandler(this.FrmStockMutation_Load);
             this.pnlToolbar.ResumeLayout(false);
             this.pnlToolbar.PerformLayout();
