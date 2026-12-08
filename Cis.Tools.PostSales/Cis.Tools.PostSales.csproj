@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net47</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cis.Business\Cis.Business.csproj" />
+    <ProjectReference Include="..\Cis.Data\Cis.Data.csproj" />
+    <ProjectReference Include="..\Cis.Model\Cis.Model.csproj" />
+  </ItemGroup>
+
+</Project>
