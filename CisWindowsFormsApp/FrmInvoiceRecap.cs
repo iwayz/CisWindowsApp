@@ -30,6 +30,15 @@ namespace CisWindowsFormsApp
 
         string fileLoc = string.Empty;
         string exceptionMessage = string.Empty;
+        Exception exportException = null;
+        string currentSalesNo = string.Empty;
+
+        // Excel cannot store dates before 1 Jan 1900 (it throws HRESULT 0x800A03EC),
+        // so such dates (usually typos, e.g. expiry 1819 instead of 2029) are written as text.
+        private static object ToExcelDate(DateTime value)
+        {
+            return value.Year < 1900 ? (object)("'" + value.ToString("dd/MM/yyyy")) : value;
+        }
 
         public FrmInvoiceRecap()
         {
@@ -66,11 +75,17 @@ namespace CisWindowsFormsApp
             pbExport.Maximum = 100;
             pbExport.Step = 1;
             pbExport.Value = 0;
+            exceptionMessage = string.Empty;
+            exportException = null;
+            currentSalesNo = string.Empty;
             backgroundWorker.RunWorkerAsync();
         }
 
         private void backgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            Excel.Application xlApp = null;
+            Excel.Workbook xlWorkBook = null;
+            Excel.Worksheet xlWorkSheet = null;
             try
             {
                 var representative = uowRe.Repository.GetAll();
@@ -157,9 +172,7 @@ namespace CisWindowsFormsApp
                     .OrderBy(res => res.SalesNo)
                     .ToList();
 
-                Excel.Application xlApp = new Excel.Application();
-                Excel.Workbook xlWorkBook;
-                Excel.Worksheet xlWorkSheet;
+                xlApp = new Excel.Application();
                 object misValue = System.Reflection.Missing.Value;
 
                 xlWorkBook = xlApp.Workbooks.Add(misValue);
@@ -204,6 +217,7 @@ namespace CisWindowsFormsApp
                 var totalRecord = recapDetail.Count();
                 foreach (var item in recapDetail)
                 {
+                    currentSalesNo = item.SalesNo;
                     var qty = item.Quantity;
                     var nettPrice = item.Price;
                     var grossValue = salesOrderHelper.CalculateGrossValue(qty, nettPrice);
@@ -222,7 +236,7 @@ namespace CisWindowsFormsApp
 
                     xlWorkSheet.Cells[rowNumber, 1].NumberFormat = "dd/mm/yyyy;@";
                     xlWorkSheet.Cells[rowNumber, 1].HorizontalAlignment = Excel.XlHAlign.xlHAlignRight;
-                    xlWorkSheet.Cells[rowNumber, 1] = item.SalesDate;
+                    xlWorkSheet.Cells[rowNumber, 1] = ToExcelDate(item.SalesDate);
 
                     xlWorkSheet.Cells[rowNumber, 2] = item.SalesNo.Substring(2);
 
@@ -255,7 +269,7 @@ namespace CisWindowsFormsApp
 
                     xlWorkSheet.Cells[rowNumber, 15].NumberFormat = "dd/mm/yyyy;@";
                     xlWorkSheet.Cells[rowNumber, 15].HorizontalAlignment = Excel.XlHAlign.xlHAlignRight;
-                    xlWorkSheet.Cells[rowNumber, 15] = item.ExpiredDate;
+                    xlWorkSheet.Cells[rowNumber, 15] = ToExcelDate(item.ExpiredDate);
 
                     xlWorkSheet.Cells[rowNumber, 16] = item.UomCode.ToString();
 
@@ -288,7 +302,7 @@ namespace CisWindowsFormsApp
 
                     xlWorkSheet.Cells[rowNumber, 26].NumberFormat = "dd/mm/yyyy;@";
                     xlWorkSheet.Cells[rowNumber, 26].HorizontalAlignment = Excel.XlHAlign.xlHAlignRight;
-                    xlWorkSheet.Cells[rowNumber, 26] = item.DueDate;
+                    xlWorkSheet.Cells[rowNumber, 26] = ToExcelDate(item.DueDate);
 
                     xlWorkSheet.Cells[rowNumber, 27] = item.DeliveryAddress;
 
@@ -320,8 +334,20 @@ namespace CisWindowsFormsApp
             catch (Exception ex)
             {
                 exceptionMessage = ex.Message;
+                exportException = ex;
+
+                // Close Excel so a failed export does not leave EXCEL.EXE running in the background
+                try
+                {
+                    if (xlWorkBook != null) xlWorkBook.Close(false);
+                    if (xlApp != null) xlApp.Quit();
+                }
+                catch { }
+                if (xlWorkSheet != null) Marshal.ReleaseComObject(xlWorkSheet);
+                if (xlWorkBook != null) Marshal.ReleaseComObject(xlWorkBook);
+                if (xlApp != null) Marshal.ReleaseComObject(xlApp);
             }
-            
+
         }
 
         private void backgroundWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -339,7 +365,7 @@ namespace CisWindowsFormsApp
             {
                 CommonMessageHelper.ContactAdminError();
                 Logger logger = LogManager.GetCurrentClassLogger();
-                logger.Error(exceptionMessage);
+                logger.Error(exportException, $"Export Rekapitulasi Faktur gagal pada faktur '{currentSalesNo}': {exceptionMessage}");
             }
             pnlDateRange.Enabled = true;
             pbExport.Value = 0;

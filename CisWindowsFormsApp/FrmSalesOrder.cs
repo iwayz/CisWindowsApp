@@ -578,6 +578,16 @@ namespace CisWindowsFormsApp
                 return;
             }
 
+            // Guard against typos in the expiry year (e.g. 1819 instead of 2029):
+            // a product cannot be sold after it has expired.
+            if (commonHelper.GetEndOfMonth(dtpExpiredDate.Value).Date < dtpSalesOrderDate.Value.Date)
+            {
+                MessageBox.Show($"Tanggal Kadaluwarsa ({dtpExpiredDate.Value:MM/yyyy}) tidak boleh lebih kecil dari Tanggal Faktur ({dtpSalesOrderDate.Value:dd/MM/yyyy}).",
+                    "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                dtpExpiredDate.Focus();
+                return;
+            }
+
             UnitOfWork<Product> uowProduct = new UnitOfWork<Product>(dbContext);
             var product = uowProduct.Repository.GetById(cbProduct.SelectedValue.ToString());
 
